@@ -1,0 +1,16 @@
+-- subquery
+select * from employees;
+select first_name, last_name, hourly_pay, 
+(select avg(hourly_pay) from employees) as avg_pay from employees;
+
+select first_name, last_name, hourly_pay from employees
+where hourly_pay > (select avg(hourly_pay) from employees);
+
+select * from transactions;
+select * from customers;
+select customer_id, first_name, last_name from customers where customer_id in 
+ (select distinct customer_id from transactions where customer_id is not null);
+ 
+ select customer_id, first_name, last_name from customers where customer_id not in 
+ (select distinct customer_id from transactions where customer_id is not null);
+  
